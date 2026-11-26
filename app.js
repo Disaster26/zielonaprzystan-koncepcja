@@ -10,18 +10,6 @@
     new IntersectionObserver(function(w){var e=w[0];mob.classList.toggle('widac',!e.isIntersecting&&e.boundingClientRect.top<0);}).observe(cta);
   }
 
-  // galeria realizacji
-  var dane=window.REALIZACJE||[];
-  document.querySelectorAll('.galeria[data-ile]').forEach(function(g){
-    var ile=parseInt(g.getAttribute('data-ile'),10)||dane.length;
-    dane.slice(0,ile).forEach(function(p,i){
-      var bt=document.createElement('button');bt.type='button';bt.className='real';
-      bt.innerHTML='<span class="real-foto"><img src="img/g/'+p.s+'-m.webp" alt="'+p.t+'" loading="lazy" width="600" height="450"></span><span class="real-t"><b>'+p.t+'</b><span>Zobacz zdjęcia</span></span>';
-      bt.addEventListener('click',function(){otworz(p.t,p.i.map(function(x){return 'img/'+x[0];}),0,bt);});
-      g.appendChild(bt);
-    });
-  });
-
   // lightbox
   var lb=document.getElementById('lb'),li=document.getElementById('lb-img'),lt=document.getElementById('lb-tyt'),ld=document.getElementById('lb-dol');
   var lista=[],nr=0,tyt='',wroc=null;
@@ -48,9 +36,20 @@
     lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
     lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50&&lista.length>1)krok(dx<0?1:-1);x0=null;});
   }
+  // galerie zdjec: siatka (realizacje, uslugi) i pary przed/po
+  document.querySelectorAll('.siatka, .metam').forEach(function(g){
+    var el=[].slice.call(g.querySelectorAll('.siatka-el')),adr=el.map(function(x){return x.getAttribute('data-duze');});
+    var t=g.getAttribute('data-tyt')||(g.querySelector('h3')?g.querySelector('h3').textContent:'');
+    el.forEach(function(x,i){x.addEventListener('click',function(){otworz(t,adr,i,x);});});
+  });
   document.querySelectorAll('[data-list]').forEach(function(el){
     el.addEventListener('click',function(){otworz(el.getAttribute('data-tyt'),[el.getAttribute('data-list')],0,el);});
   });
+
+  // informacja o cookies
+  var ck=document.getElementById('cookie'),zg=null;
+  try{zg=localStorage.getItem('zp-cookies');}catch(e){}
+  if(ck&&!zg){ck.hidden=false;document.getElementById('cookie-ok').addEventListener('click',function(){ck.hidden=true;try{localStorage.setItem('zp-cookies','1');}catch(e){}});}
 
   // formularz: bez serwera, przygotowuje wiadomosc e-mail
   var f=document.getElementById('form'),info=document.getElementById('form-info');
