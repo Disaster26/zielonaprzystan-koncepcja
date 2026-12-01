@@ -49,7 +49,9 @@
   // informacja o cookies
   var ck=document.getElementById('cookie'),zg=null;
   try{zg=localStorage.getItem('zp-cookies');}catch(e){}
-  if(ck&&!zg){ck.hidden=false;document.getElementById('cookie-ok').addEventListener('click',function(){ck.hidden=true;try{localStorage.setItem('zp-cookies','1');}catch(e){}});}
+  // wersja podgladowa: bez banera cookies (wraca w wersji WordPress)
+  var podglad=true;
+  if(ck&&!zg&&!podglad){ck.hidden=false;document.getElementById('cookie-ok').addEventListener('click',function(){ck.hidden=true;try{localStorage.setItem('zp-cookies','1');}catch(e){}});}
 
   // formularz: bez serwera, przygotowuje wiadomosc e-mail
   var f=document.getElementById('form'),info=document.getElementById('form-info');
